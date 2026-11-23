@@ -1,0 +1,7 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Dependencies and build output (all lesson projects)
+node_modules/
+dist/

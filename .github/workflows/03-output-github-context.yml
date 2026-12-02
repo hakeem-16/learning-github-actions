@@ -1,9 +1,12 @@
 name: 03 Output GitHub Context
 on: workflow_dispatch
+permissions:
+  contents: read
 jobs:
   info:
     runs-on: ubuntu-latest
     steps:
       - name: Output GitHub context
-        run: |
-          echo "${{ toJson(github) }}"
+        env:
+          GITHUB_CONTEXT: ${{ toJSON(github) }}
+        run: echo "$GITHUB_CONTEXT"

@@ -1,0 +1,15 @@
+name: 03 Handle Issues
+on:
+  issues:
+    types: [opened, edited]
+permissions: {}
+jobs:
+  output-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output event details
+        # Pass the event through an env var, never ${{ }} inside `run:` -
+        # issue titles/bodies are user input and would be executed as shell code.
+        env:
+          EVENT_JSON: ${{ toJSON(github.event) }}
+        run: echo "$EVENT_JSON"
